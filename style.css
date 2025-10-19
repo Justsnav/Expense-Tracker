@@ -1,0 +1,414 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #004d6b 0%, #006989 50%, #008aae 100%);
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Ocean wave effect */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse at 50% 50%, rgba(234, 235, 237, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(234, 235, 237, 0.08) 0%, transparent 40%),
+        radial-gradient(ellipse at 20% 80%, rgba(234, 235, 237, 0.08) 0%, transparent 40%);
+    animation: waves 15s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes waves {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.1); }
+}
+
+.container {
+    max-width: 900px;
+    width: 100%;
+    background: rgba(234, 235, 237, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    border: 2px solid rgba(0, 105, 137, 0.2);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(234, 235, 237, 0.1);
+    overflow: hidden;
+    animation: slideIn 0.8s ease;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.header {
+    background: linear-gradient(135deg, #006989 0%, #005a7a 50%, #004d6b 100%);
+    padding: 40px 30px;
+    color: #eaebed;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(234, 235, 237, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 8s ease-in-out infinite;
+}
+
+.header::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(234, 235, 237, 0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: float 10s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(20px, 20px); }
+}
+
+.header h1 {
+    font-size: 2.8em;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.header p {
+    position: relative;
+    z-index: 1;
+    font-size: 1.1em;
+    opacity: 0.95;
+}
+
+.balance-section {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 30px;
+    background: linear-gradient(180deg, rgba(0, 105, 137, 0.03) 0%, transparent 100%);
+}
+
+.balance-card {
+    background: linear-gradient(135deg, rgba(0, 105, 137, 0.08) 0%, rgba(234, 235, 237, 0.8) 100%);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 20px;
+    border: 2px solid rgba(0, 105, 137, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 105, 137, 0.15);
+    transition: all 0.4s ease;
+}
+
+.balance-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 45px rgba(0, 105, 137, 0.25);
+    border-color: rgba(0, 105, 137, 0.4);
+    background: linear-gradient(135deg, rgba(0, 105, 137, 0.12) 0%, rgba(234, 235, 237, 0.9) 100%);
+}
+
+.balance-card h3 {
+    color: #006989;
+    font-size: 0.85em;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.balance-card .amount {
+    font-size: 2.2em;
+    font-weight: bold;
+    color: #004d6b;
+    text-shadow: 0 2px 10px rgba(0, 105, 137, 0.2);
+}
+
+.income { 
+    color: #00a896 !important;
+    text-shadow: 0 2px 15px rgba(0, 168, 150, 0.3) !important;
+}
+
+.expense { 
+    color: #e63946 !important;
+    text-shadow: 0 2px 15px rgba(230, 57, 70, 0.3) !important;
+}
+
+.form-section {
+    padding: 30px;
+    background: rgba(234, 235, 237, 0.3);
+}
+
+.form-section h2 {
+    margin-bottom: 20px;
+    color: #004d6b;
+    text-shadow: 0 2px 10px rgba(0, 105, 137, 0.1);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: #006989;
+    font-weight: 600;
+    font-size: 0.95em;
+    letter-spacing: 0.5px;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid rgba(0, 105, 137, 0.2);
+    border-radius: 15px;
+    font-size: 1em;
+    background: rgba(255, 255, 255, 0.7);
+    color: #004d6b;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.form-group input::placeholder {
+    color: rgba(0, 105, 137, 0.4);
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: #006989;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 20px rgba(0, 105, 137, 0.2);
+}
+
+.form-group select {
+    cursor: pointer;
+}
+
+.form-group select option {
+    background: #eaebed;
+    color: #004d6b;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #006989 0%, #004d6b 100%);
+    color: #eaebed;
+    box-shadow: 0 8px 25px rgba(0, 105, 137, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 35px rgba(0, 105, 137, 0.5);
+    background: linear-gradient(135deg, #007a9e 0%, #005a7a 100%);
+}
+
+.transactions-section {
+    padding: 30px;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 105, 137, 0.03) 100%);
+}
+
+.transactions-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.transactions-header h2 {
+    color: #004d6b;
+    text-shadow: 0 2px 10px rgba(0, 105, 137, 0.1);
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    border: 2px solid rgba(0, 105, 137, 0.3);
+    background: rgba(234, 235, 237, 0.5);
+    color: #006989;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background: linear-gradient(135deg, #006989 0%, #004d6b 100%);
+    color: #eaebed;
+    border-color: #006989;
+    box-shadow: 0 5px 20px rgba(0, 105, 137, 0.3);
+}
+
+.transaction-list {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.transaction-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.transaction-list::-webkit-scrollbar-track {
+    background: rgba(0, 105, 137, 0.1);
+    border-radius: 10px;
+}
+
+.transaction-list::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #006989 0%, #004d6b 100%);
+    border-radius: 10px;
+}
+
+.transaction-item {
+    background: linear-gradient(135deg, rgba(234, 235, 237, 0.9) 0%, rgba(255, 255, 255, 0.7) 100%);
+    backdrop-filter: blur(10px);
+    padding: 18px;
+    margin-bottom: 12px;
+    border-radius: 18px;
+    border: 2px solid rgba(0, 105, 137, 0.15);
+    box-shadow: 0 4px 15px rgba(0, 105, 137, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: fadeIn 0.5s ease;
+    transition: all 0.3s ease;
+}
+
+.transaction-item:hover {
+    transform: translateX(8px);
+    box-shadow: 0 8px 25px rgba(0, 105, 137, 0.2);
+    border-color: rgba(0, 105, 137, 0.3);
+}
+
+@keyframes fadeIn {
+    from { 
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.transaction-details {
+    flex: 1;
+}
+
+.transaction-details h4 {
+    color: #004d6b;
+    margin-bottom: 6px;
+    font-size: 1.1em;
+}
+
+.transaction-details p {
+    color: rgba(0, 105, 137, 0.6);
+    font-size: 0.9em;
+}
+
+.transaction-amount {
+    font-size: 1.4em;
+    font-weight: bold;
+    margin-right: 20px;
+}
+
+.delete-btn {
+    background: linear-gradient(135deg, #006989 0%, #004d6b 100%);
+    color: #eaebed;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0, 105, 137, 0.2);
+}
+
+.delete-btn:hover {
+    background: linear-gradient(135deg, #e63946 0%, #d62828 100%);
+    transform: scale(1.15) rotate(5deg);
+    box-shadow: 0 6px 20px rgba(230, 57, 70, 0.4);
+}
+
+.empty-state {
+    text-align: center;
+    padding: 50px;
+    color: rgba(0, 105, 137, 0.5);
+}
+
+.empty-state p {
+    font-size: 1.2em;
+}
+
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-buttons {
+        flex-wrap: wrap;
+    }
+
+    .header h1 {
+        font-size: 2em;
+    }
+
+    .balance-card .amount {
+        font-size: 1.8em;
+    }
+}
